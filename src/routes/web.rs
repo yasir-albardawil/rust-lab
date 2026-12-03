@@ -1,7 +1,7 @@
 use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
 
-use crate::http::handlers::{account, welcome};
+use crate::http::handlers::{account, notes, welcome};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
@@ -11,6 +11,10 @@ pub fn routes(route: &mut Router) {
     route.post("/register", account::register);
     route.get("/account", account::show);
     route.post("/logout", account::logout);
+    route.get("/notes", notes::index);
+    route.post("/notes", notes::store);
+    route.put("/notes/{id}", notes::edit);
+    route.delete("/notes/{id}", notes::destroy);
 
     route
         .fallback(async || laravel::abort(404))

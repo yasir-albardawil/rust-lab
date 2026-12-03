@@ -15,7 +15,7 @@ const demos: { id: Demo; title: string; description: string; path: string }[] = 
     { id: 'queue', title: 'Background queue', description: 'Dispatch a report job and return its job identifier.', path: '/api/lab/queue' },
     { id: 'workflow', title: 'Durable workflow', description: 'Start a two-step workflow and return its run identifier.', path: '/api/lab/workflow' },
 ];
-const backlog = ['Relationships & pagination', 'Scheduling', 'WebSockets', 'File uploads', 'Mail & notifications', 'Spatie packages', 'Localization', 'Load testing'];
+const backlog = ['Scheduling', 'WebSockets', 'File uploads', 'Mail & notifications', 'Spatie packages', 'Localization', 'Load testing'];
 
 export default function Welcome({ laravelVersion }: { laravelVersion: string }) {
     const [dark, setDark] = useState(true);
@@ -58,7 +58,7 @@ export default function Welcome({ laravelVersion }: { laravelVersion: string }) 
                 <section className="lab-card">
                     <h3>Session authentication</h3>
                     <p className="lab-muted">Register, sign in and visit a protected page with the Laravel session guard.</p>
-                    <div className="flex flex-wrap gap-4 mt-4"><Link href="/register">Register</Link><Link href="/login">Sign in</Link><Link href="/account">Protected account</Link></div>
+                    <div className="flex flex-wrap gap-4 mt-4"><Link href="/register">Register</Link><Link href="/login">Sign in</Link><Link href="/account">Protected account</Link><Link href="/notes">My notes — CRUD & pagination</Link></div>
                 </section>
                 <h2>Experiments</h2>
                 <div className="lab-grid">{demos.map(demo => {
