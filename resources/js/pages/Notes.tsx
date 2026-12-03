@@ -1,4 +1,5 @@
 import { Link, useForm } from '@inertiajs/react';
+import Brand from '../components/Brand';
 
 type Note = { id: number; title: string };
 type Page = { data: Note[]; current_page: number; last_page: number; total: number; prev_page_url: string | null; next_page_url: string | null };
@@ -29,7 +30,7 @@ export default function Notes({ notes, owner }: { notes: Page; owner: string }) 
     const form = useForm({ title: '' });
     return (
         <div className="lab dark">
-            <header className="lab-header"><Link href="/">RustLab</Link><Link href="/account">Account</Link></header>
+            <header className="lab-header"><Brand /><Link href="/account">Account</Link></header>
             <main className="lab-main">
                 <h1>My notes</h1>
                 <p className="lab-muted">Signed in as {owner}. Notes are scoped to your account on the server.</p>

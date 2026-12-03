@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
+import Brand from '../components/Brand';
 
 type Demo = 'version' | 'database' | 'cache' | 'validation' | 'crud' | 'file' | 'event' | 'job' | 'queue' | 'workflow' | 'upload' | 'scheduler' | 'mail' | 'broadcast';
 type Result = { status: number; ms: number; body: unknown };
@@ -19,10 +20,18 @@ const demos: { id: Demo; title: string; description: string; path: string }[] = 
     { id: 'mail', title: 'Mail transport', description: 'Send a synthetic message to the log transport only.', path: '/api/lab/mail' },
     { id: 'broadcast', title: 'Broadcasting', description: 'Publish a public synthetic event through the configured broadcast driver. Log driver does not deliver to browsers.', path: '/api/lab/broadcast' },
 ];
+const categories = {
+    All: null,
+    Fundamentals: ['version', 'database', 'cache', 'validation', 'crud'],
+    Infrastructure: ['file', 'upload', 'scheduler', 'mail'],
+    Async: ['event', 'job', 'queue', 'workflow', 'broadcast'],
+} as const;
+type Category = keyof typeof categories;
 const backlog = ['Notifications', 'Spatie packages', 'Localization', 'Browser WebSocket subscription'];
 
 export default function Welcome({ laravelVersion }: { laravelVersion: string }) {
     const [dark, setDark] = useState(true);
+    const [category, setCategory] = useState<Category>('All');
     const [name, setName] = useState('Demo');
     const [email, setEmail] = useState('demo@example.com');
     const [image, setImage] = useState<File | null>(null);
@@ -53,22 +62,44 @@ export default function Welcome({ laravelVersion }: { laravelVersion: string }) 
         } finally { setBusy(null); }
     }
 
+    const visibleDemos = demos.filter(demo => {
+        const selected: readonly Demo[] | null = categories[category];
+        return !selected || selected.includes(demo.id);
+    });
+
     return (
         <div className={dark ? 'lab dark' : 'lab'}>
-            <header className="lab-header"><div><strong>Rust<span>Lab</span></strong><small> / Laravel Rust playground</small></div><button onClick={() => setDark(value => !value)}>{dark ? 'Light mode' : 'Dark mode'}</button></header>
+            <header className="lab-header">
+                <Brand />
+                <nav className="lab-nav" aria-label="Main navigation">
+                    <a className="lab-doc-link" href="https://laravel.com/rust/docs">Docs</a>
+                    <a className="lab-doc-link" href="https://github.com/yasir-albardawil/rust-lab">GitHub</a>
+                    <button onClick={() => setDark(value => !value)}>{dark ? 'Light mode' : 'Dark mode'}</button>
+                </nav>
+            </header>
             <main className="lab-main">
-                <div className="lab-kicker">EXPERIMENT 001 · AI BUILT</div>
-                <h1>Explore the framework.<br/><span>Run the real code.</span></h1>
-                <p className="lab-muted">An interactive laboratory for Laravel Rust. Every experiment sends a real request; pending features are explicitly marked.</p>
+                <section className="lab-hero">
+                    <div>
+                        <div className="lab-kicker">RUSTLAB / AI-BUILT OPEN SOURCE EXPERIMENT</div>
+                        <h1>Explore Rust.<br/><span>Build with Laravel.</span></h1>
+                        <p className="lab-muted">A hands-on laboratory for Laravel for Rust. Test the framework, inspect real responses and see what AI-built Rust applications can do.</p>
+                    </div>
+                    <img className="lab-hero-logo" src="/rust-logo.svg" alt="Rust programming language logo" width={160} height={160} />
+                </section>
                 <div className="lab-stats"><div><small>Framework</small><strong>v{laravelVersion}</strong></div><div><small>Available demos</small><strong>{demos.length}</strong></div><div><small>Pending modules</small><strong>{backlog.length}</strong></div></div>
                 <h2>Account experiment</h2>
-                <section className="lab-card">
+                <section className="lab-card lab-account">
                     <h3>Session authentication</h3>
                     <p className="lab-muted">Register, sign in and visit a protected page with the Laravel session guard.</p>
                     <div className="flex flex-wrap gap-4 mt-4"><Link href="/register">Register</Link><Link href="/login">Sign in</Link><Link href="/account">Protected account</Link><Link href="/notes">My notes — CRUD & pagination</Link></div>
                 </section>
                 <h2>Experiments</h2>
-                <div className="lab-grid">{demos.map(demo => {
+                <div className="lab-toolbar" aria-label="Filter experiments">
+                    {(Object.keys(categories) as Category[]).map(item => (
+                        <button key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
+                    ))}
+                </div>
+                <div className="lab-grid">{visibleDemos.map(demo => {
                     const result = results[demo.id];
                     return <section className="lab-card" key={demo.id}>
                         <div className="lab-kicker">{['version', 'database', 'cache', 'scheduler'].includes(demo.id) ? 'GET' : 'POST'} {demo.path}</div>
@@ -83,7 +114,10 @@ export default function Welcome({ laravelVersion }: { laravelVersion: string }) 
                     </section>;
                 })}</div>
                 <h2>Next experiments</h2><div className="lab-backlog">{backlog.map(item => <div key={item}>{item}<span>Planned</span></div>)}</div>
-                <footer><a href="https://laravel.com/rust/docs">Laravel Rust documentation</a> · Experimental, local use only</footer>
+                <footer>
+                    <p>RustLab is an independent, unofficial playground. Not affiliated with or endorsed by the Rust project or Laravel.</p>
+                    <p><a href="https://laravel.com/rust/docs">Laravel Rust documentation</a> · <a href="https://github.com/rust-lang/rust-artwork/tree/master/logo">Rust logo</a> by the Rust project, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · colors inverted in dark mode · local use only</p>
+                </footer>
             </main>
         </div>
     );

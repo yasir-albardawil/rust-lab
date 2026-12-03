@@ -1,4 +1,5 @@
 import { Link, useForm } from '@inertiajs/react';
+import Brand from '../components/Brand';
 
 export default function Account({ mode, name }: { mode: 'login' | 'register' | 'profile'; name?: string }) {
     const registration = mode === 'register';
@@ -7,7 +8,7 @@ export default function Account({ mode, name }: { mode: 'login' | 'register' | '
     return (
         <div className="lab dark">
             <header className="lab-header">
-                <Link href="/">RustLab</Link>
+                <Brand />
                 <Link href="/">Experiments</Link>
             </header>
             <main className="lab-main">

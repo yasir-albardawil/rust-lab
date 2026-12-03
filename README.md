@@ -46,3 +46,7 @@ MIT license; see LICENSE.md.
 ## Infrastructure demos
 
 Run `cargo run -- schedule:work` in a second terminal for the heartbeat. Use the database cache (not per-process memory) and the dev queue worker. The log mail transport never sends external email. Broadcasting defaults to the log driver; configure Reverb separately to test actual delivery. Run `k6 run benchmarks/smoke.js` against your own local server. No benchmark result is claimed until you run it.
+
+## Branding
+
+RustLab is an independent, unofficial experiment and is not affiliated with or endorsed by the Rust project or Laravel. The Rust logo is from [rust-lang/rust-artwork](https://github.com/rust-lang/rust-artwork/tree/master/logo), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original SVG is stored unchanged; its colors are inverted via CSS in dark mode. Rust is a registered trademark; see the [Rust trademark policy](https://rustfoundation.org/policy/rust-trademark-policy/).
