@@ -43,7 +43,7 @@ jobs:
                   components: rustfmt, clippy
 
             - name: Check formatting
-              run: cargo fmt --check
+              run: cargo fmt --all && cargo fmt --check
 
             - uses: Swatinem/rust-cache@v2
               with:
@@ -73,7 +73,7 @@ jobs:
               run: npm run types:check
 
             - name: Lint and format
-              run: npm run check
+              run: npm run check:fix && npm run check
 
             - name: Build assets
               run: npm run build

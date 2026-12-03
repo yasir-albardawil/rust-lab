@@ -1,14 +1,20 @@
 import { useState } from 'react';
 
-type Demo = 'version' | 'database' | 'cache' | 'validation';
+type Demo = 'version' | 'database' | 'cache' | 'validation' | 'crud' | 'file' | 'event' | 'job' | 'queue' | 'workflow';
 type Result = { status: number; ms: number; body: unknown };
 const demos: { id: Demo; title: string; description: string; path: string }[] = [
     { id: 'version', title: 'HTTP & routing', description: 'Read the framework version from a real JSON endpoint.', path: '/api/version' },
     { id: 'database', title: 'Database & ORM', description: 'Execute a model aggregate against PostgreSQL.', path: '/api/lab/database' },
     { id: 'cache', title: 'Cache', description: 'Run twice within one minute and compare the token.', path: '/api/lab/cache' },
     { id: 'validation', title: 'Typed validation', description: 'Send valid or invalid form data to Rust.', path: '/api/lab/validate' },
+    { id: 'crud', title: 'ORM CRUD', description: 'Create, read, update and delete a synthetic note.', path: '/api/lab/crud' },
+    { id: 'file', title: 'File storage', description: 'Write, read, verify and delete a temporary file.', path: '/api/lab/file' },
+    { id: 'event', title: 'Events and listeners', description: 'Dispatch a framework event to its registered listener.', path: '/api/lab/event' },
+    { id: 'job', title: 'Synchronous job', description: 'Run a report job immediately and verify its output.', path: '/api/lab/job' },
+    { id: 'queue', title: 'Background queue', description: 'Dispatch a report job and return its job identifier.', path: '/api/lab/queue' },
+    { id: 'workflow', title: 'Durable workflow', description: 'Start a two-step workflow and return its run identifier.', path: '/api/lab/workflow' },
 ];
-const backlog = ['Authentication & authorization', 'CRUD & relationships', 'Queues & scheduling', 'Events & WebSockets', 'Durable workflows', 'Storage & uploads', 'Mail & notifications', 'Spatie packages', 'Localization', 'Load testing'];
+const backlog = ['Authentication & authorization', 'Relationships & pagination', 'Scheduling', 'WebSockets', 'File uploads', 'Mail & notifications', 'Spatie packages', 'Localization', 'Load testing'];
 
 export default function Welcome({ laravelVersion }: { laravelVersion: string }) {
     const [dark, setDark] = useState(true);
@@ -25,7 +31,7 @@ export default function Welcome({ laravelVersion }: { laravelVersion: string }) 
         const start = performance.now();
         try {
             const response = await fetch(path, {
-                method: id === 'validation' ? 'POST' : 'GET',
+                method: ['version', 'database', 'cache'].includes(id) ? 'GET' : 'POST',
                 headers: { Accept: 'application/json', ...(id === 'validation' ? { 'Content-Type': 'application/json' } : {}) },
                 body: id === 'validation' ? JSON.stringify({ name, email }) : undefined,
                 cache: 'no-store',
@@ -51,7 +57,7 @@ export default function Welcome({ laravelVersion }: { laravelVersion: string }) 
                 <div className="lab-grid">{demos.map(demo => {
                     const result = results[demo.id];
                     return <section className="lab-card" key={demo.id}>
-                        <div className="lab-kicker">{demo.id === 'validation' ? 'POST' : 'GET'} {demo.path}</div>
+                        <div className="lab-kicker">{['version', 'database', 'cache'].includes(demo.id) ? 'GET' : 'POST'} {demo.path}</div>
                         <h3>{demo.title}</h3><p className="lab-muted">{demo.description}</p>
                         <form onSubmit={event => { event.preventDefault(); void run(demo.id, demo.path); }}>
                             {demo.id === 'validation' && <div className="lab-fields"><label>Name<input value={name} onChange={event => setName(event.target.value)} maxLength={100}/></label><label>Email<input value={email} onChange={event => setEmail(event.target.value)}/></label></div>}
