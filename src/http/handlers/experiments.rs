@@ -61,3 +61,36 @@ pub async fn workflow() -> laravel::Result<Json<Value>> {
     let id = ReportWorkflow { reference: reference() }.start().await?;
     Ok(Json(json!({ "started": true, "run_id": id.to_string() })))
 }
+
+#[laravel::input]
+#[validate(anyone)]
+pub struct UploadInput {
+    #[validate(required, image, max_kilobytes(1024))]
+    image: laravel::http::UploadedFile,
+}
+
+pub async fn upload(Valid(input): Valid<UploadInput>) -> laravel::Result<Json<Value>> {
+    let path = input.image.store("rustlab/uploads").await?;
+    let bytes = storage::get(&path).await?;
+    storage::delete(&path).await?;
+    Ok(Json(json!({ "uploaded": true, "bytes": bytes.len(), "retained": false })))
+}
+
+pub async fn scheduler() -> laravel::Result<Json<Value>> {
+    let last_run: Option<u64> = laravel::cache::get("rustlab:scheduler:heartbeat").await?;
+    Ok(Json(json!({ "last_run_unix": last_run, "interval_seconds": 60 })))
+}
+
+pub async fn mail() -> laravel::Result<Json<Value>> {
+    use laravel::mail::{self, Message};
+    mail::mailer("log")
+        .to("demo@example.test")
+        .send(Message::new().subject("RustLab test").text("Hello from Laravel Rust"))
+        .await?;
+    Ok(Json(json!({ "logged": true, "recipient": "demo@example.test" })))
+}
+
+pub async fn broadcast() -> laravel::Result<Json<Value>> {
+    crate::events::LabPing { message: "Hello from RustLab".into() }.dispatch().await?;
+    Ok(Json(json!({ "published": true, "channel": "rustlab" })))
+}

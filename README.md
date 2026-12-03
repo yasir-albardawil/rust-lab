@@ -24,6 +24,9 @@ Open http://localhost:8000. Use synthetic data only; keep the application local.
 - Authenticated, owner-scoped notes CRUD with relationships and pagination
 - Temporary file storage round trip
 - Event dispatch, synchronous job, background job and two-step durable workflow
+- Image upload (validated, temporary, removed after the experiment)
+- Scheduler heartbeat, log-only email and broadcast dispatch
+- k6 smoke load test (benchmarks/smoke.js)
 - Integration tests and GitHub Actions
 
 ## Verify
@@ -36,6 +39,10 @@ npm run types:check
 npm run build
 ```
 
-New experiments require a successful CI run. Pending: scheduling, broadcasting, uploads, notifications, localization, Spatie integration and load testing. The workflow/queue buttons confirm dispatch, not completion. Keep the application local; demo registration and job dispatch are not intended for public deployment.
+New experiments require a successful CI run. Pending: browser WebSocket subscription, notifications, full localization and Spatie integration. The workflow/queue buttons confirm dispatch, not completion. Keep the application local; demo registration and job dispatch are not intended for public deployment.
 
 MIT license; see LICENSE.md.
+
+## Infrastructure demos
+
+Run `cargo run -- schedule:work` in a second terminal for the heartbeat. Use the database cache (not per-process memory) and the dev queue worker. The log mail transport never sends external email. Broadcasting defaults to the log driver; configure Reverb separately to test actual delivery. Run `k6 run benchmarks/smoke.js` against your own local server. No benchmark result is claimed until you run it.
