@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '@inertiajs/react';
 
 type Demo = 'version' | 'database' | 'cache' | 'validation' | 'crud' | 'file' | 'event' | 'job' | 'queue' | 'workflow';
 type Result = { status: number; ms: number; body: unknown };
@@ -14,7 +15,7 @@ const demos: { id: Demo; title: string; description: string; path: string }[] = 
     { id: 'queue', title: 'Background queue', description: 'Dispatch a report job and return its job identifier.', path: '/api/lab/queue' },
     { id: 'workflow', title: 'Durable workflow', description: 'Start a two-step workflow and return its run identifier.', path: '/api/lab/workflow' },
 ];
-const backlog = ['Authentication & authorization', 'Relationships & pagination', 'Scheduling', 'WebSockets', 'File uploads', 'Mail & notifications', 'Spatie packages', 'Localization', 'Load testing'];
+const backlog = ['Relationships & pagination', 'Scheduling', 'WebSockets', 'File uploads', 'Mail & notifications', 'Spatie packages', 'Localization', 'Load testing'];
 
 export default function Welcome({ laravelVersion }: { laravelVersion: string }) {
     const [dark, setDark] = useState(true);
@@ -53,6 +54,12 @@ export default function Welcome({ laravelVersion }: { laravelVersion: string }) 
                 <h1>Explore the framework.<br/><span>Run the real code.</span></h1>
                 <p className="lab-muted">An interactive laboratory for Laravel Rust. Every experiment sends a real request; pending features are explicitly marked.</p>
                 <div className="lab-stats"><div><small>Framework</small><strong>v{laravelVersion}</strong></div><div><small>Available demos</small><strong>{demos.length}</strong></div><div><small>Pending modules</small><strong>{backlog.length}</strong></div></div>
+                <h2>Account experiment</h2>
+                <section className="lab-card">
+                    <h3>Session authentication</h3>
+                    <p className="lab-muted">Register, sign in and visit a protected page with the Laravel session guard.</p>
+                    <div className="flex flex-wrap gap-4 mt-4"><Link href="/register">Register</Link><Link href="/login">Sign in</Link><Link href="/account">Protected account</Link></div>
+                </section>
                 <h2>Experiments</h2>
                 <div className="lab-grid">{demos.map(demo => {
                     const result = results[demo.id];

@@ -19,7 +19,11 @@ Open http://localhost:8000. Use synthetic data only; keep the application local.
 - Inertia/React dashboard with light/dark mode
 - Real JSON version, database query, cache and typed validation endpoints
 - HTTP status, response and browser round-trip duration
-- Integration tests
+- Session registration, login, logout and protected Inertia page
+- Synthetic ORM CRUD round trip
+- Temporary file storage round trip
+- Event dispatch, synchronous job, background job and two-step durable workflow
+- Integration tests and GitHub Actions
 
 ## Verify
 
@@ -31,6 +35,6 @@ npm run types:check
 npm run build
 ```
 
-Compilation and tests are unverified. Planned: authentication, CRUD, relations, queues, workflows, broadcasting, uploads, notifications, localization and load testing.
+New experiments require a successful CI run. Pending: relationship management, pagination, scheduling, broadcasting, uploads, notifications, localization, Spatie integration and load testing. The workflow/queue buttons confirm dispatch, not completion. Keep the application local; demo registration and job dispatch are not intended for public deployment.
 
 MIT license; see LICENSE.md.
